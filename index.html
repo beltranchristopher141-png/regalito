@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#168bd2">
+  <meta name="description" content="Una aventura sorpresa de Stitch preparada con cariño para Nicole.">
+  <title>El rinconcito de Stitch para Nicole 💙</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" id="homeBtn">💙 OHANA PARA NICOLE</a>
+    <span class="top-note">Una aventura azul, solo para ti ✨</span>
+  </header>
+
+  <main class="app">
+    <section class="screen active" id="welcome">
+      <div class="tag">EXPERIMENTO ESPECIAL Nº 626</div>
+      <img class="hero-stitch" src="img/stitch-flores.webp" alt="Stitch con una corona de flores">
+      <h1>¡Hola, Nicole! <span>💙</span></h1>
+      <p class="lead">Stitch encontró algo muy especial y necesita tu ayuda para descubrirlo.<br>¿Lista para una pequeña aventura?</p>
+      <button class="primary" id="startBtn">¡Vamos a descubrirlo! <b>→</b></button>
+      <p class="tiny-note">Advertencia: esta aventura puede provocar sonrisas inesperadas. 🌺</p>
+    </section>
+
+    <section class="screen" id="quiz">
+      <div class="step">01 · CONOZCAMOS TU LADO OHANA</div>
+      <img class="section-stitch" src="img/stitch-tierno.webp" alt="Stitch sonriendo">
+      <h2>Una pregunta para ti...</h2>
+      <p class="lead" id="questionText">¿Qué plan elegirías para un día perfecto?</p>
+      <div class="answer-list" id="answerList">
+        <button class="answer">🍿 Película, comida rica y muchas risas</button>
+        <button class="answer">🌴 Una aventura sin planear</button>
+        <button class="answer">🌸 Una tarde tranquila hablando de todo</button>
+      </div>
+      <p class="feedback" id="quizFeedback" aria-live="polite"></p>
+    </section>
+
+    <section class="screen" id="hearts">
+      <div class="step">02 · MISIÓN DE STITCH</div>
+      <h2>¡Encuentra los 3 corazones!</h2>
+      <p class="lead">Stitch escondió tres corazoncitos. Toca las conchitas para encontrarlos.</p>
+      <div class="game-grid" id="gameGrid">
+        <button class="tile">🐚</button><button class="tile">🐚</button><button class="tile">🐚</button>
+        <button class="tile">🐚</button><button class="tile">🐚</button><button class="tile">🐚</button>
+        <button class="tile">🐚</button><button class="tile">🐚</button><button class="tile">🐚</button>
+      </div>
+      <div class="progress-wrap"><div class="progress"><span id="progressBar"></span></div><p class="counter" id="heartCounter">0 de 3 corazones encontrados</p></div>
+      <p class="feedback" id="gameFeedback" aria-live="polite"></p>
+    </section>
+
+    <section class="screen" id="gallery">
+      <div class="step">03 · EL MUNDO AZUL</div>
+      <h2>Un poquito de magia 💙</h2>
+      <p class="lead">Stitch quiso posar para esta pequeña galería. ¡Mira qué adorable!</p>
+      <div class="gallery">
+        <figure><img src="img/stitch-flores.webp" alt="Stitch con flores"><figcaption>Un jardín de sonrisas 🌺</figcaption></figure>
+        <figure><img src="img/stitch-tierno.webp" alt="Stitch guiñando un ojo"><figcaption>Una carita para alegrarte el día</figcaption></figure>
+        <figure><img src="img/stitch-ukelele.webp" alt="Stitch con un ukelele"><figcaption>Que nunca falte la música 🎶</figcaption></figure>
+        <figure><img src="img/stitch-clasico.webp" alt="Stitch sentado"><figcaption>Tu compañero de aventura</figcaption></figure>
+      </div>
+      <button class="primary" id="complimentBtn">Siguiente sorpresa <b>💌</b></button>
+    </section>
+
+    <section class="screen" id="compliments">
+      <div class="step">04 · MENSAJITOS DE OHANA</div>
+      <img class="mini-stitch" src="img/stitch-ukelele.webp" alt="Stitch con su ukelele">
+      <h2>Un mensajito para ti</h2>
+      <p class="lead">Stitch preparó algunas palabras bonitas. Presiona el botón para descubrir una.</p>
+      <div class="message-card"><span>💙</span><p id="complimentText">Nicole, nunca olvides lo especial que eres.</p></div>
+      <button class="primary" id="newCompliment">Dame otro mensajito ✨</button>
+      <button class="secondary" id="surpriseBtn">Tengo una sorpresa más →</button>
+    </section>
+
+    <section class="screen" id="surprise">
+      <div class="step">05 · CAJA DE SORPRESAS</div>
+      <h2>¿Qué habrá aquí dentro?</h2>
+      <p class="lead">Stitch encontró una caja misteriosa. Tócala para abrirla.</p>
+      <button class="gift" id="giftBtn" aria-label="Abrir regalo">🎁<span>TOCA PARA ABRIR</span></button>
+      <div class="gift-result" id="giftResult" hidden>
+        <img src="img/stitch-flores.webp" alt="Stitch con flores">
+        <h3>¡Sorpresa, Nicole! 💙</h3>
+        <p>Si pudiera regalarte algo, sería un montón de motivos para sonreír, días llenos de cosas bonitas y recuerdos que siempre quieras guardar.</p>
+      </div>
+      <button class="primary" id="letterBtn">Descubrir el último mensaje <b>♡</b></button>
+    </section>
+
+    <section class="screen" id="letter">
+      <div class="step">06 · UNA CARTITA PARA TI</div>
+      <div class="envelope-wrap">
+        <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir sobre">
+          <div class="envelope-back"></div><div class="letter-paper"><span>Para Nicole</span><b>💙</b></div>
+          <div class="envelope-front"></div><div class="envelope-flap"></div><div class="envelope-heart">♥</div>
+        </div>
+      </div>
+      <h2>Un último detallito</h2>
+      <p class="lead" id="letterHint">Toca el sobre para abrirlo.</p>
+      <article class="letter-message" id="letterMessage" hidden>
+        <p>Nicole,</p>
+        <p>Quería sorprenderte con algo diferente, así que preparé esta pequeña aventura inspirada en Stitch, llena de detalles y cariño.</p>
+        <p>Espero que cada parte te haya sacado aunque sea una pequeña sonrisa. Me gusta compartir momentos contigo, hablar, reír y seguir conociéndote poco a poco.</p>
+        <p>Recuerda que, como dice Stitch, ohana significa familia; y que las personas bonitas hacen que los días comunes se sientan especiales.</p>
+        <p>No tienes que responder nada ni sentirte comprometida con estas palabras. Solo quería que supieras que eres alguien a quien me alegra tener en mi vida.</p>
+        <p class="signoff">Con mucho cariño, alguien que quiso crear algo especial para ti. 💙</p>
+      </article>
+      <button class="secondary" id="restartBtn">Volver a vivir la aventura ↻</button>
+    </section>
+  </main>
+  <footer>OHANA significa familia · Un detalle hecho especialmente para Nicole 💙</footer>
+  <script src="js/app.js"></script>
+</body>
+</html>
